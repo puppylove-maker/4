@@ -1373,7 +1373,7 @@ const CAST=[{k:'mew',nm:'뮤',img:'images/mew-plaza.webp'},
 ...GUEST.map(g=>({k:g.id,nm:g.nm,img:g.img})),
 {k:'zero',nm:'0',img:'images/pz-zero.webp'},{k:'carlos',nm:'카를로스',img:'images/pz-carlos.webp'},
 {k:'tainan',nm:'타이난',img:'images/pz-tainan.webp'},{k:'lecce',nm:'레체',img:'images/pz-lecce.webp'},
-{k:'lovehaemi',nm:'러브 & 해미',img:'images/pz-lovehaemi.webp',fixed:true,fx:.82,fy:.53}];
+{k:'lovehaemi',nm:'마눌서방',img:'images/pz-lovehaemi.webp',fixed:true,fx:.82,fy:.53}];
 const HY=.4,Y0=.62,Y1=.93,BX=.5;
 const free=p=>{if(Math.abs(p.tx-BX)<.045&&p.ty<.74)p.ty=R2(.74,Y1);if(Math.abs(p.tx-.82)<.04&&p.ty<.76)p.ty=R2(.77,Y1);};
 const ppl=CAST.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='pz-p';
