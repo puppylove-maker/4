@@ -1047,8 +1047,8 @@ closeAll();$('#log').hidden=false;}
 const openCake=()=>go('cake',()=>CK.open());
 const CK=(()=>{
 const cv=$('#cake-cv'), g=cv.getContext('2d'), CX=64, PLATE=94, TIME=60;
-const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55']};
-const CREAM={white:['#fff7fa','#e9d3dc','#ffffff'],pink:['#f9b6d0','#e586ad','#ffd8e8'],choco:['#8a5643','#5e3729','#a8705a'],black:['#2b2329','#18131a','#4d4048']};
+const FLAV={vanilla:['#f3d9a4','#d6b16e','#fbe9c4'],choco:['#7a4a38','#4f2e22','#94604a'],berry:['#f7a6c8','#d9719a','#fcd0e2'],black:['#3a3036','#1f191d','#5a4c55'],mint:['#d3ebe2','#a7cdbf','#eaf6f1']};
+const CREAM={white:['#fff7fa','#e9d3dc','#ffffff'],pink:['#f9b6d0','#e586ad','#ffd8e8'],choco:['#8a5643','#5e3729','#a8705a'],black:['#2b2329','#18131a','#4d4048'],mint:['#e4f4ee','#b5d8cb','#ffffff']};
 const TIER=[{w:80,h:17},{w:60,h:15},{w:42,h:13}];
 const PAL={c:'#e0a868',C:'#a86a3a',D:'#5a3424',m:'#b8e6d0',r:'#e8455f',R:'#b8283f',g:'#62b06f',w:'#ffffff',h:'#f77fb4',H:'#e2408a',k:'#2b2329',K:'#4d4048',y:'#ffd86b',Y:'#e8a93a',f:'#ff9b4a',p:'#fcc4dc',b:'#5a6fd6',B:'#2e3a8a',O:'#f07a2a',l:'#ffe08a',N:'#7a5a3a',n:'#8fcf5a'};
 const SPR={
@@ -1067,16 +1067,16 @@ cookie:['.ccccc.', 'cccDccC', 'cDcccDc', 'ccccccc', 'CcDcccC', '.CCCCC.'],hcooki
 const ITEMS=[
 {cat:'시트',list:[
 {n:'바닐라',k:'layer',f:'vanilla',s:'round'},{n:'초코',k:'layer',f:'choco',s:'round'},{n:'딸기',k:'layer',f:'berry',s:'round'},
-{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'}]},
-{cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'크림 빼기',k:'cream',c:''}]},
-{cat:'장식',list:[{n:'생크림 테두리',k:'deco',c:'white'},{n:'딸기 테두리',k:'deco',c:'pink'},{n:'초코 테두리',k:'deco',c:'choco'},{n:'블랙 테두리',k:'deco',c:'black'},{n:'장식 빼기',k:'deco',c:''}]},
+{n:'블랙',k:'layer',f:'black',s:'round'},{n:'하트 바닐라',k:'layer',f:'vanilla',s:'heart'},{n:'하트 초코',k:'layer',f:'choco',s:'heart'},{n:'하트 딸기',k:'layer',f:'berry',s:'heart'},{n:'하트 블랙',k:'layer',f:'black',s:'heart'},{n:'민트',k:'layer',f:'mint',s:'round'},{n:'하트 민트',k:'layer',f:'mint',s:'heart'}]},
+{cat:'크림',list:[{n:'생크림',k:'cream',c:'white'},{n:'딸기 크림',k:'cream',c:'pink'},{n:'초코 크림',k:'cream',c:'choco'},{n:'블랙 크림',k:'cream',c:'black'},{n:'민트 크림',k:'cream',c:'mint'},{n:'크림 빼기',k:'cream',c:''}]},
+{cat:'장식',list:[{n:'생크림 테두리',k:'deco',c:'white'},{n:'딸기 테두리',k:'deco',c:'pink'},{n:'초코 테두리',k:'deco',c:'choco'},{n:'블랙 테두리',k:'deco',c:'black'},{n:'민트 테두리',k:'deco',c:'mint'},{n:'장식 빼기',k:'deco',c:''}]},
 {cat:'과일',list:[{n:'딸기',k:'top',t:'strawberry'},{n:'체리',k:'top',t:'cherry'},{n:'블루베리',k:'top',t:'blueberry'},{n:'오렌지',k:'top',t:'orange'},{n:'키위',k:'top',t:'kiwi'}]},
 {cat:'과자',list:[{n:'초코칩 쿠키',k:'top',t:'cookie'},{n:'하트 쿠키',k:'top',t:'hcookie'},{n:'딸기 마카롱',k:'top',t:'macaron'},{n:'민트 마카롱',k:'top',t:'mmacaron'},{n:'초코 쿠키',k:'top',t:'ccookie'},{n:'초코 막대',k:'top',t:'pocky'},{n:'딸기 막대',k:'top',t:'spocky'},{n:'웨하스',k:'top',t:'wafer'}]},
 {cat:'토핑',list:[{n:'하트',k:'top',t:'heart'},{n:'블랙 하트',k:'top',t:'bheart'},{n:'리본',k:'top',t:'ribbon'},{n:'초',k:'top',t:'candle'},{n:'긴 초',k:'top',t:'lcandle'},{n:'별',k:'top',t:'star'},{n:'스프링클',k:'top',t:'sprk'}]},
 {cat:'글씨',list:[{n:'초코펜',k:'pen',c:'#5a3424'},{n:'화이트펜',k:'pen',c:'#ffffff'},{n:'핑크펜',k:'pen',c:'#e2408a'},{n:'블랙펜',k:'pen',c:'#2b2329'}]},
-{cat:'접시',list:[{n:'핑크 접시',k:'plate',p:'pink'},{n:'레이스 접시',k:'plate',p:'lace'},{n:'블랙 벨벳',k:'plate',p:'velvet'},{n:'유리 스탠드',k:'plate',p:'glass'}]}
+{cat:'접시',list:[{n:'화이트 민트 접시',k:'plate',p:'mint'},{n:'핑크 접시',k:'plate',p:'pink'},{n:'레이스 접시',k:'plate',p:'lace'},{n:'블랙 벨벳',k:'plate',p:'velvet'},{n:'유리 스탠드',k:'plate',p:'glass'}]}
 ];
-const blank=()=>({layers:[],tops:[],cream:'',deco:'',plate:'pink',pen:[]});
+const blank=()=>({layers:[],tops:[],cream:'',deco:'',plate:'mint',pen:[]});
 const BITS=['sp1','sp2','sp3','sp4','sp5'];let sprinkleMode=false, rafOn=false, st=blank(), hist=[], cat=-1, held=null, decoP=1, left=TIME, running=false, done=false;
 function outline(L,i,y,scale=1){const w=TIER[i].w*scale, pts=[];
 for(let k=0;k<48;k++){const t=k/48*Math.PI*2;
@@ -1100,6 +1100,8 @@ if(p==='glass'){c.fillStyle='#b9d8e8';c.fillRect(Math.round(X-3*k),Math.round(Y+
 ell(c,X,Y+16*k,16*k,3.4*k,'#9cc4d8');ell(c,X,Y+15.4*k,14*k,2.6*k,'#d6eef7');
 ell(c,X,Y+4*k,52*k,10*k,'rgba(26,18,24,.35)');ell(c,X,Y+2*k,50*k,9*k,'#9cc4d8');ell(c,X,Y+1*k,46*k,7.6*k,'#d6eef7');ell(c,X,Y+.6*k,40*k,6*k,'#f2fbff');
 c.fillStyle='#ffffff';c.fillRect(Math.round(X-38*k),Math.round(Y+1*k),Math.round(8*k),1);c.fillRect(Math.round(X+24*k),Math.round(Y+5*k),Math.round(6*k),1);return;}
+if(p==='mint'){ell(c,X,Y+4*k,52*k,10*k,'#a9c4ba');ell(c,X,Y+2*k,50*k,9*k,'#dcefe8');ell(c,X,Y+1*k,42*k,6.5*k,'#fbfdfc');
+for(let q=0;q<20;q++){const t=q/20*Math.PI*2;c.fillStyle='#b4dccd';c.fillRect(Math.round(X+Math.cos(t)*46*k),Math.round(Y+2*k+Math.sin(t)*7.8*k),1,1);}return;}
 ell(c,X,Y+4*k,52*k,10*k,'#1a1218');ell(c,X,Y+2*k,50*k,9*k,'#fcc4dc');ell(c,X,Y+1*k,42*k,6.5*k,'#fff4f9');
 for(let q=0;q<20;q++){const t=q/20*Math.PI*2;c.fillStyle='#f77fb4';c.fillRect(Math.round(X+Math.cos(t)*46*k),Math.round(Y+2*k+Math.sin(t)*7.8*k),1,1);}}
 function penDraw(c){(st.pen||[]).forEach(S=>{c.fillStyle=S.c;const P=S.p;if(P.length===1){c.fillRect(Math.round(P[0][0]),Math.round(P[0][1]),1,1);return;}
@@ -1209,8 +1211,8 @@ b.addEventListener('click',()=>{cat=cat===k?-1:k;SFX.swoosh();renderTray();});$(
 let mode=1,orders=[],oi=0,oScores=[];const OT=70,BEST_KEY='lovegames-cake-best',UNLOCK=80;
 const bestGet=()=>{try{return +localStorage.getItem(BEST_KEY)||0;}catch(e){return 0;}};
 const bestSet=v=>{try{if(v>bestGet())localStorage.setItem(BEST_KEY,String(v));}catch(e){}};
-const FLN={vanilla:'바닐라',choco:'초코',berry:'딸기',black:'블랙'},CRN={white:'생크림',pink:'딸기 크림',choco:'초코 크림',black:'블랙 크림'},
-DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리',black:'블랙 테두리','':'없이'},PLN={pink:'핑크 접시',lace:'레이스 접시',velvet:'블랙 벨벳',glass:'유리 스탠드'};
+const FLN={vanilla:'바닐라',choco:'초코',berry:'딸기',black:'블랙',mint:'민트'},CRN={white:'생크림',pink:'딸기 크림',choco:'초코 크림',black:'블랙 크림',mint:'민트 크림'},
+DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리',black:'블랙 테두리',mint:'민트 테두리','':'없이'},PLN={mint:'화이트 민트 접시',pink:'핑크 접시',lace:'레이스 접시',velvet:'블랙 벨벳',glass:'유리 스탠드'};
 const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk')TOPN[it.t]=it.n;}));
 const GUEST=[
 {id:1,lv:['어서 오세— 자기야?! 여기까지 왔어? …케이크 사러? 내가 제일 예쁘게 만들어 줄게.','어서 오세— 강아지다! ㅎㅎ 또 왔어? 오늘 옷 예쁘다아.','자기야아! 보고 싶어서 온 거지? 그치이?','어, 해미야! …손님 줄에 서 있었어? 그냥 들어오지이.'],who:'해미',img:'images/guest1.webp',imgs:['images/guest1.webp','images/haemi1.webp','images/haemi2.webp','images/haemi3.webp','images/haemi4.webp','images/haemi5.webp'],why:'',hi:'...맛있겠다. 고마워.',mid:'...이 정도면 됐어.',lo:'...이거 주문이랑 다른데.'},
@@ -1226,9 +1228,9 @@ for(let k=0;k<n;k++){const a=Math.PI*2*k/n+Math.PI/2;T.tops.push({t,x:Math.round
 function topCenter(T,t){const i=T.layers.length-1,yt=base(i)-TIER[i].h;T.tops.push({t,x:CX,y:yt+Math.ceil(SPR[t].length/2)});}
 function topSprinkle(T,t){const keep=st;st=T;const taken=[];for(let k=0;k<8;k++){const p=spot(taken);taken.push(p);T.tops.push({t,x:p[0],y:p[1]+Math.ceil(SPR[t].length/2)});}st=keep;}
 function mkTarget(dn){const pk=a=>a[Math.random()*a.length|0];
-const n=1+(Math.random()*(dn>1?3:2)|0),heart=Math.random()<.25,base0=pk(['vanilla','choco','berry','black']);
-const T={layers:[],tops:[],cream:Math.random()<.85?pk(['white','pink','choco','black']):'',deco:Math.random()<.7?pk(['white','pink','choco','black']):'',plate:dn>1?pk(['pink','lace','velvet','glass']):'pink',pen:[]};
-for(let i=0;i<n;i++)T.layers.push({f:dn>2&&Math.random()<.4?pk(['vanilla','choco','berry','black']):base0,s:heart?'heart':'round'});
+const n=1+(Math.random()*(dn>1?3:2)|0),heart=Math.random()<.25,base0=pk(['vanilla','choco','berry','black','mint']);
+const T={layers:[],tops:[],cream:Math.random()<.85?pk(['white','pink','choco','black','mint']):'',deco:Math.random()<.7?pk(['white','pink','choco','black','mint']):'',plate:dn>1?pk(['mint','pink','lace','velvet','glass']):'mint',pen:[]};
+for(let i=0;i<n;i++)T.layers.push({f:dn>2&&Math.random()<.4?pk(['vanilla','choco','berry','black','mint']):base0,s:heart?'heart':'round'});
 const pats=dn>1?['ring','ringC','sprk','sprkC','center']:['ring','sprk','center','ring'];const pat=pk(pats);
 if(pat==='ring'||pat==='ringC')topRing(T,pk(FRUIT),5+(Math.random()*4|0));
 if(pat==='sprk'||pat==='sprkC')topSprinkle(T,pk(SPRK));
