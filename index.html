@@ -1367,18 +1367,20 @@ mew:['…사람 많아.','…디터 어디 갔어.','…가게는 오늘 쉬어.
 zero:['…','…볼일 있어?','결과만 온전하면 돼.'],
 carlos:['오늘 날씨 좋네요!','다들 여기 계셨네요!','선배님들 커피 사 올까요?'],
 tainan:['어, 안녕.','저기 리뷰 게시판 봤어?','뛰지 마. 바닥 미끄럽다.'],
+lovehaemi:['케이크 사세요~!','케이크 사세요~ 오늘 갓 구운 거예요!','…케이크 사세요.','핑크 가게 케이크 사세요~ 맛있어요!','자기야, 손님 오신다! 케이크 사세요~'],
 lecce:['이런, 다들 바쁘시군요. 구경하기 좋네요.','휴스턴 씨는 오늘도 목소리가 크시네요. 품위라고는.','케이크요? 단 건 별로입니다만… 선물이라면 받죠.']};
 const CAST=[{k:'mew',nm:'뮤',img:'images/mew-plaza.webp'},
 ...GUEST.map(g=>({k:g.id,nm:g.nm,img:g.img})),
 {k:'zero',nm:'0',img:'images/pz-zero.webp'},{k:'carlos',nm:'카를로스',img:'images/pz-carlos.webp'},
-{k:'tainan',nm:'타이난',img:'images/pz-tainan.webp'},{k:'lecce',nm:'레체',img:'images/pz-lecce.webp'}];
+{k:'tainan',nm:'타이난',img:'images/pz-tainan.webp'},{k:'lecce',nm:'레체',img:'images/pz-lecce.webp'},
+{k:'lovehaemi',nm:'러브 & 해미',img:'images/pz-lovehaemi.webp',fixed:true,fx:.82,fy:.655}];
 const HY=.4,Y0=.62,Y1=.93,BX=.5;
-const free=p=>{if(Math.abs(p.tx-BX)<.045&&p.ty<.74)p.ty=R2(.74,Y1);};
+const free=p=>{if(Math.abs(p.tx-BX)<.045&&p.ty<.74)p.ty=R2(.74,Y1);if(Math.abs(p.tx-.82)<.04&&p.ty<.76)p.ty=R2(.77,Y1);};
 const ppl=CAST.map((c,i)=>{const b=document.createElement('button');b.type='button';b.className='pz-p';
 b.innerHTML=`<span class="pz-b"><img alt="${c.nm}" src="${c.img}"></span>`;field.appendChild(b);
-const p={...c,el:b,x:c.k==='mew'?.09:.04+.92*((i*0.618)%1),y:R2(Y0,Y1),tx:0,ty:0,wait:R2(.5,4),talk:0,say:null,flip:Math.random()<.5};
-p.tx=p.x;p.ty=p.y;free(p);p.x=p.tx;p.y=p.ty;
-b.addEventListener('pointerdown',()=>{clearTimeout(lpT);lpFired=false;lpT=setTimeout(()=>{if(dragged)return;lpFired=true;pick(p);},450);});
+const p={...c,el:b,x:c.fixed?c.fx:c.k==='mew'?.09:.04+.92*((i*0.618)%1),y:c.fixed?c.fy:R2(Y0,Y1),tx:0,ty:0,wait:R2(.5,4),talk:0,say:null,flip:Math.random()<.5};
+p.tx=p.x;p.ty=p.y;if(!p.fixed){free(p);p.x=p.tx;p.y=p.ty;}else p.flip=false;
+b.addEventListener('pointerdown',()=>{if(p.fixed)return;clearTimeout(lpT);lpFired=false;lpT=setTimeout(()=>{if(dragged)return;lpFired=true;pick(p);},450);});
 b.addEventListener('click',e=>{e.stopPropagation();if(dragged)return;if(lpFired){lpFired=false;return;}if(sel){sel===p?unpick():sendTo(e);return;}speak(p,false);});return p;});
 /* 꾹 눌러서 고르고 → 바닥을 누르면 거기로 가요 */
 let lpT=0,lpFired=false,sel=null;
@@ -1464,13 +1466,13 @@ el.addEventListener('wheel',e=>{if(!$('#pz-rv').hidden)return;e.preventDefault()
 $('#pz-l').addEventListener('click',e=>{e.stopPropagation();camT=Math.max(0,cam-W*.7);});
 $('#pz-r').addEventListener('click',e=>{e.stopPropagation();camT=Math.min(WW-W,cam+W*.7);});
 /* ----- 걷기 ----- */
-function place(){ppl.forEach(p=>{const f=(p.y-Y0)/(Y1-Y0),h=H*(.105+.05*f),e=p.el;e.style.height=h+'px';e.style.width=h*.95+'px';
+function place(){ppl.forEach(p=>{const f=(p.y-Y0)/(Y1-Y0),h=H*(.105+.05*f)*(p.fixed?1.2:1),e=p.el;e.style.height=h+'px';e.style.width=h*.95+'px';
 e.style.left=(p.x*WW-h*.475)+'px';e.style.top=(p.y*H-h)+'px';e.style.zIndex=10+Math.round(p.y*100);e.classList.toggle('flip',p.flip);});}
 function step(t){if(el.hidden||cur!=='cake'){raf=0;return;}const dt=Math.min(.05,(t-last)/1000||0);last=t;
 if(camT!==null){const d=camT-cam;if(Math.abs(d)<1){setCam(camT);camT=null;}else setCam(cam+d*Math.min(1,dt*7));}
 chat-=dt;if(chat<=0){chat=R2(.6,1.6);const vis=ppl.filter(p=>!p.say&&p!==sel&&p.x*WW>cam-20&&p.x*WW<cam+W+20);
-if(vis.length&&ppl.filter(p=>p.say).length<6)speak(vis[Math.random()*vis.length|0],true);}
-ppl.forEach(p=>{if(p===sel)return;if(p.talk>0){p.talk-=dt;if(p.talk<=0&&p.say){p.say.remove();p.say=null;p.wait=R2(1,3);}return;}
+if(vis.length&&ppl.filter(p=>p.say).length<6){const lh=vis.find(p=>p.fixed);speak(lh&&Math.random()<.35?lh:vis[Math.random()*vis.length|0],true);}}
+ppl.forEach(p=>{if(p===sel)return;if(p.fixed){if(p.talk>0){p.talk-=dt;if(p.talk<=0&&p.say){p.say.remove();p.say=null;}}return;}if(p.talk>0){p.talk-=dt;if(p.talk<=0&&p.say){p.say.remove();p.say=null;p.wait=R2(1,3);}return;}
 const dx=p.tx-p.x,dy=p.ty-p.y,d=Math.hypot(dx*WF,dy*1.6);
 if(d<.004){p.go=false;p.el.classList.remove('walk');p.wait-=dt;if(p.wait<=0){p.tx=Math.min(.97,Math.max(.03,p.x+R2(-.12,.12)));p.ty=R2(Y0,Y1);free(p);p.wait=R2(2,6);}return;}
 const sp=(p.go?.09:.045)*dt;p.x+=dx*WF/d*Math.min(sp,d)/WF;p.y+=dy/d*Math.min(sp,d)*.6;p.flip=dx<0;p.el.classList.add('walk');});
