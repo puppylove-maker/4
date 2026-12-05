@@ -1216,7 +1216,7 @@ DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리
 const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk')TOPN[it.t]=it.n;}));
 const GUEST=[
 {id:1,lv:['…해미. 어서 와.','해미다. …케이크 사러 왔어?','…줄 서 있었어? 그냥 들어오지.'],who:'해미',img:'images/guest1.webp',imgs:['images/guest1.webp','images/haemi1.webp','images/haemi2.webp','images/haemi3.webp','images/haemi4.webp','images/haemi5.webp'],why:'',hi:'...맛있겠다. 고마워.',mid:'...이 정도면 됐어.',lo:'...이거 주문이랑 다른데.'},
-{id:13,lv:['…디터. 줄엔 왜 서 있어.','디터다. …빨리 해 줄게. 기다리는 거 싫어하잖아.','…왔네. 디터는 뭐 먹을 건데.'],who:'은발 손님',img:'images/guest13.webp',why:'',hi:'괜찮네.',mid:'됐어.',lo:'...Scheiße.'},
+{id:13,lv:['…디터. 줄엔 왜 서 있어.','디터다. …카운터 아까 닦아 놨어.','…디터. (옷자락을 잡으려다 손을 거둔다)','…왔네. 장갑은 안 벗어도 돼.'],who:'은발 손님',img:'images/guest13.webp',why:'',hi:'…오차 없군. 받아 가지.',mid:'쓸 만은 하군.',lo:'…지저분해. Scheiße.'},
 {id:15,lv:['…어서 와.','…어서 와. …저 사람 좀 무서워.'],who:'안경 손님',img:'images/guest15.webp',why:'',hi:'사장 양반 손 좀 쓰는데?',mid:'너나 처먹어.',lo:'씨발 이딴 걸 나보고 처먹으라고 준 거야?'}];
 const MONEY_KEY='lovegames-cake-money',DAY_KEY='lovegames-cake-day';
 const ls=(k,v)=>{try{if(v===undefined)return +localStorage.getItem(k)||0;localStorage.setItem(k,String(v));}catch(e){return 0;}};
@@ -1279,7 +1279,7 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 // ----- counter (shop) -----
 const shT={};function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT[el]);shT[el]=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT[el]);},30);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
-const ASK={1:['이거.','이걸로.','...이거 줘.'],13:['이거.','이걸로. 빨리.'],15:['어이 사장. 이거 하나 줘.']};
+const ASK={1:['이거.','이걸로.','...이거 줘.'],13:['이거. 사진 그대로.','이걸로. …손 닿은 데 없게.','이거 하나. 포장은 깨끗하게.'],15:['어이 사장. 이거 하나 줘.']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;}});}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
@@ -1326,7 +1326,7 @@ s:['…예쁘다. 이거 좋아.','잘했네. …받는 사람 부럽다.','만�
 a:['잘했어. 토핑 조금만 더 있었으면… 됐는데.','…괜찮아. 마음 담긴 거 보여.','합격. …다음엔 장식도.'],
 b:['…좀 허전해.','연습 더 해. …나도 처음엔 이랬어.','마음은… 전해졌을 거야. 아마.'],
 z:['…접시밖에 없잖아.','케이크가 없어. …다시 해.']};
-const CHEER=['…천천히 해. 급할 거 없어.','잘하고 있어. …아마.','줄 사람 생각해 봐. …난 잘 모르겠지만.','…나도 하나 만들까. 디터 거.','…예쁘게 해 줘.'];
+const CHEER=['…천천히 해. 급할 거 없어.','잘하고 있어. …아마.','줄 사람 생각해 봐. …난 잘 모르겠지만.','…디터 것도 하나 만들까. 크림은 적게.','…예쁘게 해 줘.'];
 const HURRY=['시간… 얼마 없어.','빨리 하자. …나 졸려.','거의 다 왔어. …마무리해.'];
 function tip(){if(!st.layers.length)return '…시트부터. 아래 첫 번째.';
 if(!st.cream)return '이제 크림. …윗면 덮어.';
@@ -1387,7 +1387,7 @@ if(k==='again'){$('#ck-close').hidden=true;if(mode===2){const J=$('#ck-judge');d
 if(k==='stage2'&&$('#ck-judge').dataset.day){$('#ck-close').hidden=true;delete $('#ck-judge').dataset.day;$('#ck-judge').hidden=true;SFX.pick();showMode();return;}
 if(k==='stage2'){if(bestGet()<UNLOCK){SFX.buzz();return say(`${UNLOCK}점 넘으면 가게 보는 거 도와줄게.`);}$('#ck-judge').hidden=true;enterShop();return;}
 if(k==='reset')newGame();
-if(k==='close'){const J=$('#ck-judge');delete J.dataset.day;J.hidden=true;$('#ck-close').hidden=true;const bye=$('#ck-bye');$('.ck-byelove').src=FACE.minime||'';const lines=['…끝났다. 문 닫자.','수고했어. 하트는… 내가 갖고 있을게.','…피곤해. 디터한테 가서 케이크 먹을래.'];$('#ck-byetxt').textContent='';$('#ck-byesub').textContent=`지금까지 모은 하트 ${won(ls(MONEY_KEY))} · 받은 손님 ${ls('lovegames-cake-served')}명`;bye.hidden=false;SFX.jingle();say('');const t=R(lines),ch=Array.from(t);let q=0;clearInterval(bye._t);bye._t=setInterval(()=>{q++;$('#ck-byetxt').textContent=ch.slice(0,q).join('');if(q%2)SFX.blip();if(q>=ch.length)clearInterval(bye._t);},45);return;}
+if(k==='close'){const J=$('#ck-judge');delete J.dataset.day;J.hidden=true;$('#ck-close').hidden=true;const bye=$('#ck-bye');$('.ck-byelove').src=FACE.minime||'';const lines=['…끝났다. 문 닫자.','수고했어. 하트는… 내가 갖고 있을게.','…피곤해. 디터한테 갈래. …케이크 들고.'];$('#ck-byetxt').textContent='';$('#ck-byesub').textContent=`지금까지 모은 하트 ${won(ls(MONEY_KEY))} · 받은 손님 ${ls('lovegames-cake-served')}명`;bye.hidden=false;SFX.jingle();say('');const t=R(lines),ch=Array.from(t);let q=0;clearInterval(bye._t);bye._t=setInterval(()=>{q++;$('#ck-byetxt').textContent=ch.slice(0,q).join('');if(q%2)SFX.blip();if(q>=ch.length)clearInterval(bye._t);},45);return;}
 if(k==='bye'){$('#ck-bye').hidden=true;shopOff();mode=1;$('#back').click();return;}
 if(k==='wipe'){if(done)return;hist.push(JSON.stringify(st));const pl=st.plate;st=blank();st.plate=pl;held=null;cv.classList.remove('placing');renderTray();draw();SFX.remove();say('처음부터 다시 가자.');}
 if(k==='exit'){$('#back').click();return;}
