@@ -274,28 +274,19 @@ img,canvas{filter:var(--tone)}@media (min-width:600px){#title .t-menu{left:26%!i
 <!-- ================================================================
 주의사항 (처음에 뜨는 화면) : 문구는 <li> 안 글자만 바꾸면 돼요
 ================================================================ -->
-<!-- 경고창은 쓰지 않아요 (처음 화면 = 타이틀) -->
-<section class="screen" id="warn">
+<!-- 처음 화면: 비밀번호 창 -->
+<section class="screen on" id="warn">
 <div class="room"></div>
 <div class="win warn-box">
-<p class="warn-ttl">WARNING</p>
-<p class="warn-intro">주의사항... 같이 있어보이는 창을 가장한 사용 설명서입니다.</p>
-<dl class="warn-list">
-<div><dt>Game start</dt><dd>러브 공략 게임</dd></div>
-<div class="hot"><dt>Continue</dt><dd>인포입니다. 여기만 보셔도 상관 없어요.</dd></div>
-<div><dt>Mini game</dt><dd>케이크 만들기 미니 게임이에요.</dd></div>
-</dl>
-<!-- 비밀번호: 빼고 싶으면 아래 pw 줄 두 개(입력칸, 안내 글)를 지우면 확인 버튼만 남아요 -->
-<!--PWOFF <div class="pw-row" id="pw-row"><input id="lock-in" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호" aria-label="비밀번호"></div>
-<p class="lock-err" id="lock-err"></p> PWOFF-->
+<div class="pw-row" id="pw-row"><input id="lock-in" type="password" inputmode="numeric" maxlength="12" placeholder="비밀번호" aria-label="비밀번호"></div>
+<p class="lock-err" id="lock-err"></p>
 <nav class="warn-btns" data-nav>
 <button class="cmd pill sel" data-act="agree">확인</button>
 </nav>
 </div>
-<p class="warn-foot">ディア・マイ・ラブ ― Dear my love</p>
 </section>
 
-<section class="screen on" id="title">
+<section class="screen" id="title">
 <div class="room"></div>
 <!-- ① 표지 이미지 : src="..." 안 주소만 바꾸면 돼요 -->
 <div class="ph t-bg"><img src="images/cover.webp" alt="ディア・マイ・ラブ"><span class="ph-label"><b>TITLE BG</b>타이틀 배경 자리</span></div>
@@ -819,7 +810,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="taskbar">
 <button class="tb-start" data-act="setting">▦ 시작</button>
 <span class="tb-ico" aria-hidden="true">♥✉♪</span>
-<span class="tb-tab" id="tb-tab">타이틀</span>
+<span class="tb-tab" id="tb-tab">비밀번호</span>
 <span class="tb-sp"></span>
 <span class="tb-date" id="tb-date">00월00일</span>
 </div>
@@ -870,7 +861,7 @@ z:[[392,0,.3,'triangle',.07,370],[370,.32,.3,'triangle',.07,349],[349,.64,.3,'tr
 document.addEventListener('click',e=>{if(e.target.closest('.ck-item,.ck-cb,.ck-sprk,#cake-cv,.ck-done,#ck-start'))return;if(e.target.closest('button,a.slot'))SFX.click();},true);
 const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
-let cur='title'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
+let cur='warn'; const TAB={gs:'게임',warn:'비밀번호',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
 function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
@@ -1006,7 +997,7 @@ $$('.ls-panel').forEach(p=>p.classList.toggle('on',p.dataset.k===t.dataset.k));}
 const t0=Date.now(), pt=$('#playtime');
 setInterval(()=>{const s=(Date.now()-t0)/1000|0;pt.textContent=[s/3600|0,(s/60|0)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');},1000);
 /* 비밀번호 (화면용 잠금) */
-const PW=1033680157;
+const PW=1526760305;
 function pwHash(t){let x=0x811c9dc5;for(const ch of 'lg♥'+t+'♥ang'){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0;}return x;}
 function pwOk(){const inp=$('#lock-in');if(!inp)return true;try{if(sessionStorage.getItem('lg-ok')==='1')return true;}catch(e){}
   if(pwHash(inp.value.trim())===PW){try{sessionStorage.setItem('lg-ok','1');}catch(e){}return true;}
@@ -1029,7 +1020,7 @@ $('.titlebar [data-act=title]').addEventListener('click',()=>{if(cur!=='title')t
 
 /* 준비 중 기능: 미니게임·시스템 말고는 잠겨 있어요 */
 let soonT=null;function soon(){const t=$('#soon-toast');t.hidden=false;clearTimeout(soonT);soonT=setTimeout(()=>t.hidden=true,1400);try{SFX.remove();}catch(e){}}
-document.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){e.preventDefault();e.stopImmediatePropagation();soon();}},true);
+document.addEventListener('click',e=>{if(cur==='warn'&&e.target.closest('.taskbar button,.titlebar [data-act]')){e.preventDefault();e.stopImmediatePropagation();return;}if(e.target.closest('[data-soon]')){e.preventDefault();e.stopImmediatePropagation();soon();}},true);
 addEventListener('pointerdown',()=>bgmStart(),{once:true});
 $('.tb-start').addEventListener('click',()=>{bgmStart();$('#setting').hidden?openSetting():closeAll();});
 function closeAll(){$$('.modal').forEach(m=>m.hidden=true);if(bnOn&&bnHid){bnHid=false;bnPost({lg:'banner-show'});}}
