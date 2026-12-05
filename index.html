@@ -647,7 +647,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="sh-win"></div>
 <div class="sh-win w2"></div>
 <div class="sh-tbl t1"><i></i></div><div class="sh-tbl t2"><i></i></div>
-<p class="sh-sign">♥ Mu's Cake House ♥</p>
+<p class="sh-sign">♥ Mew's Cake House ♥</p>
 <div class="sh-stat" id="sh-stat"></div>
 <span class="sh-guest sh-qw q2" id="sh-w2" hidden><img id="sh-g2" src="" alt=""><i></i></span><span class="sh-guest sh-qw q1" id="sh-w1" hidden><img id="sh-g1" src="" alt=""><i></i></span><img class="sh-guest q0" id="sh-g0" src="" alt="" hidden>
 <div class="sh-say" id="sh-say" hidden><p id="sh-txt"></p><canvas id="sh-cake" width="128" height="112"></canvas></div>
@@ -665,9 +665,9 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div>
 <div class="ck-stage">
 <!-- 이미지 넣는 곳 ⑧ 미니게임 캐릭터 (투명 배경 PNG, 세로) -->
-<div class="ck-love"><div class="ph"><img data-face="minime" src="" alt=""><span class="ph-label"><b>MU</b></span></div></div>
+<div class="ck-love"><div class="ph"><img data-face="minime" src="" alt=""><span class="ph-label"><b>MEW</b></span></div></div>
 <p class="ck-bubble" id="ck-say"></p>
-<p class="ck-sign"><b>Bake a little</b>Mu's Cake House</p>
+<p class="ck-sign"><b>Bake a little</b>Mew's Cake House</p>
 <img class="ck-guest" id="ck-guest" src="" alt="" hidden>
 <div class="ck-pass" id="ck-pass" hidden><img id="ck-pimg" src="" alt=""><span class="ck-preg"></span></div>
 <p class="ck-gsay" id="ck-gsay" hidden></p>
@@ -685,7 +685,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="ck-intro" id="ck-mode" hidden>
 <div class="win ck-ibox">
 <img class="ck-ilove" data-face="minime" src="" alt=""><span class="ck-ihi">…왔어?</span>
-<p class="ck-mtag">♥ MU'S CAKE HOUSE ♥</p>
+<p class="ck-mtag">♥ MEW'S CAKE HOUSE ♥</p>
 <p class="ck-mttl">오늘은 뭐 할래?</p>
 <div class="ck-modes">
 <button class="ck-mcard" data-mode="1"><span class="ck-sn">STAGE 1</span><b>케이크 교실</b><span>뮤한테 기초부터<br>하나씩 배워요</span><em id="ck-best1"></em></button>
@@ -804,7 +804,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <img data-st="love" alt="Love 스탠딩" src="images/love-stand.webp">
 <img data-st="gremory" alt="Gremory 스탠딩" src="images/gremory-stand.webp">
 <img data-c="love" alt="Love" src="images/love-face.webp">
-<img data-c="minime" alt="뮤 (미니게임)" src="images/mu-mini.webp">
+<img data-c="minime" alt="뮤 (미니게임)" src="images/mew-mini.webp">
 <img data-c="profile" alt="Continue 프로필" src="images/profile.webp">
 <img data-c="gremory" alt="Gremory" src="images/gremory-face.webp">
 </div>
@@ -1216,7 +1216,7 @@ DEN={white:'생크림 테두리',pink:'딸기 테두리',choco:'초코 테두리
 const TOPN={};ITEMS.forEach(C=>C.list.forEach(it=>{if(it.k==='top'&&it.t!=='sprk')TOPN[it.t]=it.n;}));
 const GUEST=[
 {id:13,lv:['…디터. 줄엔 왜 서 있어.','디터다. …카운터 아까 닦아 놨어.','…왔네. 장갑은 안 벗어도 돼.'],who:'은발 손님',img:'images/guest13.webp',why:'',hi:'…오차 없군. 받아 가지.',mid:'쓸 만은 하군.',lo:'…지저분해. Scheiße.'},
-{id:15,lv:['…어서 와.','…어서 와. …저 사람 좀 무서워.'],who:'안경 손님',img:'images/guest15.webp',why:'',hi:'사장 양반 손 좀 쓰는데?',mid:'너나 처먹어.',lo:'씨발 이딴 걸 나보고 처먹으라고 준 거야?'},
+{id:15,lv:['…어서 와.','…어서 와. …저 사람 좀 무서워.'],who:'안경 손님',img:'images/guest15.webp',why:'',hi:'사장 양반 손 좀 쓰는데? …봐줄까.',mid:'아~아, 됐다. 너나 처먹어.',lo:'씨발 이딴 걸 나보고 처먹으라고 준 거야?'},
 {id:16,lv:['…9. 뒤에서 갑자기 나타나지 마.','…발소리 좀 내.','…9. 장난치면 안 줄 거야.'],who:'검은 머리 손님',img:'images/guest16.webp',why:'',hi:'오, 깔끔한데? 목격자 없이 싹 먹어 줄게.',mid:'뭐, 먹을 만하네. 칼질은 내가 더 잘하지만.',lo:'이거 암살용이야? 먹으면 죽겠는데.'},
 {id:17,lv:['…8. 가게 안에서 뭐 터뜨리지 마.','…8이다. …시끄러워.','…8. 초에 불은 내가 붙일게.'],who:'붉은 머리 손님',img:'images/guest17.webp',why:'',hi:'와, 끝내준다! 이거 터뜨려도 돼? 아니, 먹어야지! 헤헤!',mid:'오, 괜찮은데? 폭죽 하나 꽂으면 완벽했을걸!',lo:'어라? 이거… 이미 한 번 터진 거야?'},
 {id:18,lv:['…어서 와.','…데미안. 어서 와.'],who:'주황 머리 손님',img:'images/guest18.webp',why:'',hi:'좋네. 고마워.',mid:'음, 나쁘지 않아.',lo:'…이건 좀.'},
@@ -1282,7 +1282,7 @@ SFX.pick();$('#ck-mode').hidden=true;if(m===1){mode=1;shopOff();$('#ck-order').h
 // ----- counter (shop) -----
 const shT={};function shSay(t,el='#sh-txt'){const b=$(el),ch=Array.from(t);let k=0;b.textContent='';clearInterval(shT[el]);shT[el]=setInterval(()=>{k++;b.textContent=ch.slice(0,k).join('');if(k%2&&ch[k-1]!==' ')SFX.blip();if(k>=ch.length)clearInterval(shT[el]);},30);}
 function shStat(){$('#sh-stat').innerHTML=`<b>DAY ${day}</b><span>⏱ ${Math.floor(Math.max(0,left)/60)}:${String(Math.max(0,left)%60).padStart(2,'0')}</span><span>오늘 ${won(earn)}</span>`;}
-const ASK={13:['이거. 사진 그대로.','이걸로. …손 닿은 데 없게.','이거 하나. 포장은 깨끗하게.'],15:['어이 사장. 이거 하나 줘.'],16:['이거 줘. 아, 독은 빼고~','이걸로. 소리 없이 빨리 부탁해.'],17:['이거! 이거 주세요! 초 많이 꽂아서 펑 하게!','이걸로! 화끈하게 부탁해!'],18:['이거.','이걸로 부탁해.'],19:['이걸로 할게요. 단면이 예쁘게 나오는 걸로요.','이거 주세요. 해부… 아니, 자르기 좋게요.']};
+const ASK={13:['이거. 사진 그대로.','이걸로. …손 닿은 데 없게.','이거 하나. 포장은 깨끗하게.'],15:['어이 사장. 이거 하나 줘.','야, 꼬맹이 사장. 이거. 빨리.','이거. …뭘 봐, 안경 처음 봐?'],16:['이거 줘. 아, 독은 빼고~','이걸로. 소리 없이 빨리 부탁해.'],17:['이거! 이거 주세요! 초 많이 꽂아서 펑 하게!','이걸로! 화끈하게 부탁해!'],18:['이거.','이걸로 부탁해.'],19:['이걸로 할게요. 단면이 예쁘게 나오는 걸로요.','이거 주세요. 해부… 아니, 자르기 좋게요.']};
 function drawQueue(){[0,1,2].forEach(k=>{const im=$('#sh-g'+k),o=queue[k],w=k?$('#sh-w'+k):im;if(!o){w.hidden=true;return;}w.hidden=false;if(im.getAttribute('src')!==o.G.img)im.src=o.G.img;if(k){const t=w.querySelector('i');t.style.webkitMaskImage=t.style.maskImage=`url(${o.G.img})`;}});}
 function showCounter(){const o=queue[0];shopPhase='order';kitchen=false;$('#cake').classList.remove('kit');$('#ck-order').hidden=true;['#ck-judge','#ck-write'].forEach(x=>$(x).hidden=true);
 const sh=$('#ck-shop');sh.hidden=false;sh.classList.remove('served');shStat();$('#sh-served').hidden=true;$('#sh-pay').hidden=true;drawQueue();
