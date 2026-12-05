@@ -255,7 +255,7 @@
 .ck-byesub{margin:0 0 12px;font-size:10px;color:#75817d}
 .ck-ofresh{display:block;margin:8px auto 0!important;font-size:10px!important}
 .ck-ofresh[hidden]{display:none}
-img,canvas{filter:var(--tone)}@media (min-width:600px){#title .t-menu{left:26%!important;width:240px!important}}.sh-guest img,img.sh-guest,.ck-guest{filter:saturate(.6) contrast(.74) brightness(1.12)}</style>
+img,canvas{filter:var(--tone)}@media (min-width:600px){#title .t-menu{left:26%!important;width:240px!important}}.sh-guest img,img.sh-guest,.ck-guest{filter:saturate(.6) contrast(.74) brightness(1.12)}[data-soon]{opacity:.45;cursor:default}[data-soon]:hover{opacity:.6}.soon-toast{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:99;padding:10px 18px;background:var(--pk-x-bg);color:var(--pk-tx);border:2px solid var(--pk-ln);font-size:13px;letter-spacing:.05em;box-shadow:0 4px 14px rgba(120,150,140,.18);pointer-events:none}.soon-toast[hidden]{display:none}</style>
 </head>
 <body>
 <div class="os">
@@ -274,7 +274,8 @@ img,canvas{filter:var(--tone)}@media (min-width:600px){#title .t-menu{left:26%!i
 <!-- ================================================================
 주의사항 (처음에 뜨는 화면) : 문구는 <li> 안 글자만 바꾸면 돼요
 ================================================================ -->
-<section class="screen on" id="warn">
+<!-- 경고창은 쓰지 않아요 (처음 화면 = 타이틀) -->
+<section class="screen" id="warn">
 <div class="room"></div>
 <div class="win warn-box">
 <p class="warn-ttl">WARNING</p>
@@ -294,16 +295,16 @@ img,canvas{filter:var(--tone)}@media (min-width:600px){#title .t-menu{left:26%!i
 <p class="warn-foot">ディア・マイ・ラブ ― Dear my love</p>
 </section>
 
-<section class="screen" id="title">
+<section class="screen on" id="title">
 <div class="room"></div>
 <!-- ① 표지 이미지 : src="..." 안 주소만 바꾸면 돼요 -->
 <div class="ph t-bg"><img src="images/cover.webp" alt="ディア・マイ・ラブ"><span class="ph-label"><b>TITLE BG</b>타이틀 배경 자리</span></div>
 
 
 <nav class="t-menu" data-nav>
-<button class="cmd pill sel" data-act="new">START</button>
-<button class="cmd pill" data-act="continue">CONTINUE</button>
-<button class="cmd pill" data-act="cake">MINI GAME</button>
+<button class="cmd pill" data-act="new" data-soon>START</button>
+<button class="cmd pill" data-act="continue" data-soon>CONTINUE</button>
+<button class="cmd pill sel" data-act="cake">MINI GAME</button>
 <button class="cmd pill" data-act="config">SYSTEM</button>
 </nav>
 </section>
@@ -761,10 +762,10 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="cat"><div class="cat-in">
 <p class="cat-ttl">SETTING</p>
 <nav data-nav>
-<button class="cmd sel" data-go="info">NOTI</button>
-<button class="cmd" data-go="care">CARE</button>
-<button class="cmd" data-go="list">TIMELINE LIST</button>
-<button class="cmd" data-go="banner">BANNER</button>
+<button class="cmd" data-go="info" data-soon>NOTI</button>
+<button class="cmd" data-go="care" data-soon>CARE</button>
+<button class="cmd" data-go="list" data-soon>TIMELINE LIST</button>
+<button class="cmd" data-go="banner" data-soon>BANNER</button>
 <button class="cmd" data-act="cake">미니게임</button>
 <button class="cmd" data-act="config">시스템</button>
 <button class="cmd" data-act="title">타이틀로</button>
@@ -810,6 +811,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 </div>
 <button class="backbtn" id="back" hidden>◂ 뒤로</button>
 <div id="fade"></div>
+<div class="soon-toast" id="soon-toast" hidden>준비 중이에요 · 기대해 주세요</div>
 <div class="bgm" data-video="HjQLzcvMlpI" data-cake-video="lAzvDDRdi0I" data-volume="40" aria-hidden="true"><div id="bgm-yt"></div></div>
 </div>
 
@@ -817,7 +819,7 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="taskbar">
 <button class="tb-start" data-act="setting">▦ 시작</button>
 <span class="tb-ico" aria-hidden="true">♥✉♪</span>
-<span class="tb-tab" id="tb-tab">주의사항</span>
+<span class="tb-tab" id="tb-tab">타이틀</span>
 <span class="tb-sp"></span>
 <span class="tb-date" id="tb-date">00월00일</span>
 </div>
@@ -868,7 +870,7 @@ z:[[392,0,.3,'triangle',.07,370],[370,.32,.3,'triangle',.07,349],[349,.64,.3,'tr
 document.addEventListener('click',e=>{if(e.target.closest('.ck-item,.ck-cb,.ck-sprk,#cake-cv,.ck-done,#ck-start'))return;if(e.target.closest('button,a.slot'))SFX.click();},true);
 const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
-let cur='warn'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
+let cur='title'; const TAB={gs:'게임',warn:'주의사항',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
 function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
@@ -950,9 +952,9 @@ function endGame(){clearInterval(timer);clearTimeout(autoT);clearSave();go('gs',
 function skip(){clearInterval(timer);clearTimeout(autoT);typing=false;let i=pos,guard=0;
   while(guard++<500){const n=NODES[i];if(!n)break;if(n.choices.length||n.end)break;i=n.go?LABEL[dest(n)]:i+1;}
   run(i);if(!NODES[i]||!NODES[i].choices.length)finish();}
-function startAdv(){$('#ask').hidden=true;pos=-1;aff=50;seen=[];setHeart();choice.hidden=true;textEl.textContent='';capText.textContent='';nameEl.hidden=true;
+function startAdv(){return soon();$('#ask').hidden=true;pos=-1;aff=50;seen=[];setHeart();choice.hidden=true;textEl.textContent='';capText.textContent='';nameEl.hidden=true;
   adv.classList.add('cap');capEl.hidden=false;$('#adv .a-stand').style.visibility='hidden';go('adv',()=>run(0));}
-function continueAdv(){const sv=loadSave();if(!sv)return;$('#ask').hidden=true;pos=sv.pos;aff=sv.aff;seen=[];setHeart();
+function continueAdv(){return soon();const sv=loadSave();if(!sv)return;$('#ask').hidden=true;pos=sv.pos;aff=sv.aff;seen=[];setHeart();
   go('adv',()=>run(sv.pos));}
 /* ---- 게임 시작 메뉴 ---- */
 function refreshGs(){const sv=loadSave(),b=$('[data-gs=load]');b.disabled=!sv;b.classList.toggle('off',!sv);
@@ -989,7 +991,7 @@ function bnRect(){const b=$('.m-body').getBoundingClientRect(),t=$('#menu .sec[d
   return {x:Math.round(b.left+p),y:Math.round(t.bottom+4),w:Math.round(b.width-2*p),h:Math.round(b.bottom-t.bottom-4-p),z:Math.min(1,z)};}
 function bnIn(){if(!EMB)return;bnOn=true;bnHid=false;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bnOn)bnPost({lg:'banner-in',rect:bnRect(),pt:$('#playtime').textContent});}));}
 function bnOutMsg(){if(!EMB||!bnOn)return;bnOn=false;bnPost({lg:'banner-out'});}
-function openMenu(sec){clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
+function openMenu(sec){return soon();clearTimeout(autoT);if(cur==='menu'){closeAll();showSec(sec);}else go('menu',()=>showSec(sec));}
 function showSec(sec){if(sec!=='banner')bnOutMsg();$$('#menu .sec').forEach(s=>s.classList.toggle('on',s.dataset.sec===sec));if(sec==='banner')bnIn();
 setSel(mnav,$$('.cmd',mnav).findIndex(b=>b.dataset.sec===sec));$('.m-body').scrollTop=0;}
 window.addEventListener('message',e=>{if(!EMB||e.source!==parent)return;const d=e.data||{};if(d.lg==='banner-back'&&cur==='menu'){if(d.back)$('#back').click();else showSec(d.sec||'info');}});
@@ -1024,6 +1026,11 @@ if(b.dataset.act==='continue')openMenu('info');
 if(b.dataset.act==='cake')openCake();
 if(b.dataset.act==='config')openCfg();});
 $('.titlebar [data-act=title]').addEventListener('click',()=>{if(cur!=='title')toTitle();});
+
+/* 준비 중 기능: 미니게임·시스템 말고는 잠겨 있어요 */
+let soonT=null;function soon(){const t=$('#soon-toast');t.hidden=false;clearTimeout(soonT);soonT=setTimeout(()=>t.hidden=true,1400);try{SFX.remove();}catch(e){}}
+document.addEventListener('click',e=>{if(e.target.closest('[data-soon]')){e.preventDefault();e.stopImmediatePropagation();soon();}},true);
+addEventListener('pointerdown',()=>bgmStart(),{once:true});
 $('.tb-start').addEventListener('click',()=>{bgmStart();$('#setting').hidden?openSetting():closeAll();});
 function closeAll(){$$('.modal').forEach(m=>m.hidden=true);if(bnOn&&bnHid){bnHid=false;bnPost({lg:'banner-show'});}}
 function openSetting(){SFX.open();clearTimeout(autoT);closeAll();if(bnOn){bnHid=true;bnPost({lg:'banner-hide'});}$('#setting').hidden=false;setSel($('#setting nav'),0);requestAnimationFrame(()=>catFrame($('#setting .cat')));}
