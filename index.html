@@ -388,7 +388,7 @@ img,canvas{filter:var(--tone)}#title .t-menu{left:26%!important;width:240px!impo
 <div class="ask" id="ask" hidden>
 <button class="ask-x" id="ask-x" aria-label="닫기">✕</button>
 <p class="ask-q" id="ask-q"><b>Ang..</b><br>무엇을 도와드릴까요?</p>
-<form id="ask-f" autocomplete="off"><input id="ask-in" maxlength="30" placeholder="예) 인포, 배려, 배너"><button type="submit">Enter</button></form>
+<form id="ask-f" autocomplete="off"><input id="ask-in" maxlength="30" placeholder="예) 케이크, 음악"><button type="submit">Enter</button></form>
 </div>
 
 <div class="choice" id="choice" hidden data-nav></div>
@@ -826,10 +826,6 @@ data-cg = 대화창 없이 이미지 한 장 (엔딩 CG), data-ending = 그 위�
 <div class="cat"><div class="cat-in">
 <p class="cat-ttl">SETTING</p>
 <nav data-nav>
-<button class="cmd" data-go="info" data-soon>NOTI</button>
-<button class="cmd" data-go="care" data-soon>CARE</button>
-<button class="cmd" data-go="list" data-soon>TIMELINE LIST</button>
-<button class="cmd" data-go="banner" data-soon>BANNER</button>
 <button class="cmd" data-act="cake">미니게임</button>
 <button class="cmd" data-act="config">시스템</button>
 <button class="cmd" data-act="title">타이틀로</button>
@@ -1090,10 +1086,10 @@ setInterval(()=>{const s=(Date.now()-t0)/1000|0;pt.textContent=[s/3600|0,(s/60|0
 /* 비밀번호 (화면용 잠금) */
 const PW=1526760305;
 function pwHash(t){let x=0x811c9dc5;for(const ch of 'lg♥'+t+'♥ang'){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0;}return x;}
-function pwOk(){const inp=$('#lock-in');if(!inp)return false;
-  if(pwHash(inp.value.trim())===PW){UNLOCKED=true;inp.value='';$('#lock-err').textContent='';return true;}
+function pwOk(){const inp=$('#lock-in');if(UNLOCKED)return true;if(!inp)return false;
+  if(pwHash(inp.value.trim())===PW){UNLOCKED=true;try{sessionStorage.setItem('lg-ok','1');}catch(e){}inp.value='';$('#lock-err').textContent='';return true;}
   SFX.remove();$('#lock-err').textContent='비밀번호가 달라요';inp.value='';inp.focus();return false;}
-try{sessionStorage.removeItem('lg-ok');}catch(e){}
+try{if(sessionStorage.getItem('lg-ok')==='1'){UNLOCKED=true;if($('#pw-row'))$('#pw-row').hidden=true;}}catch(e){}
 if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();toTitle();}
@@ -2197,13 +2193,6 @@ function toggleAsk(force){const show=force===undefined?askBox.hidden:force;askBo
 if(show){askSay('무엇을 도와드릴까요?');askIn.value='';}}
 $('#ask-x').addEventListener('click',()=>askBox.hidden=true);
 const ASK=[
-[/배려|드림|cbc|1t1d|다드림|페어|정리/i,'배려 상세를 보여 드릴게요!',()=>openMenu('care')],
-[/배너|교환|베이커리|빵|러브인포/i,'배너 보러 갈까요?',()=>openMenu('banner')],
-[/인포|노티|공지/i,'인포 보여 드릴게요!',()=>openMenu('info')],
-[/ng|엔지/i,'NG 보여 드릴게요.',()=>openMenu('ng')],
-[/워닝|주의/i,'워닝 보여 드릴게요.',()=>openMenu('warning')],
-[/etc|기타/i,'ETC 보여 드릴게요.',()=>openMenu('warning')],
-[/목록|리스트/i,'목록 보여 드릴게요!',()=>openMenu('list')],
 [/케이크|게임|미니|놀자|놀아/i,'같이 케이크 만들어요♡',()=>openCake()],
 [/음악|bgm|노래|소리/i,null,()=>{bgmOn=!bgmOn;$$('[data-bgm]').forEach(x=>x.classList.toggle('sel',x.dataset.bgm===(bgmOn?'on':'off')));bgmOn?bgmStart():bgmStop();askSay(bgmOn?'음악을 켤게요 ♪':'음악을 잠깐 끌게요.');}],
 [/처음|타이틀/i,'처음 화면으로 돌아갈게요.',()=>toTitle()],
@@ -2213,7 +2202,7 @@ const ASK=[
 ];
 $('#ask-f').addEventListener('submit',e=>{e.preventDefault();const v=askIn.value.trim();if(!v)return;askIn.value='';
 const hit=ASK.find(([re])=>re.test(v));
-if(!hit){askSay("음… 잘 모르겠어요. '인포', '배려', '배너', '케이크'처럼 물어봐 주세요!");return;}
+if(!hit){askSay("음… 잘 모르겠어요. '케이크', '음악', '처음'처럼 물어봐 주세요!");return;}
 if(hit[1])askSay(hit[1]);
 if(hit[2])setTimeout(hit[2],hit[1]?800:0);});
 function setSel(nav,n){const b=$$('.cmd',nav);if(!b.length)return;n=(n+b.length)%b.length;b.forEach((x,k)=>x.classList.toggle('sel',k===n));}
