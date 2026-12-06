@@ -1360,7 +1360,10 @@ function showMode(){const b=bestGet(),open=b>=UNLOCK;$('#ck-best1').textContent=
 const m2=$('#ck-m2');m2.classList.toggle('lock',!open);$('#ck-lock2').textContent=open?`DAY ${ls(DAY_KEY)||1} · ${won(ls(MONEY_KEY))} · 손님 ${ls('lovegames-cake-served')}명`:`교실에서 ${UNLOCK}점 이상이면 열려요`;
 $$('#ck-mode .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-intro','#ck-ointro','#ck-judge','#ck-plaza'].forEach(x=>$(x).hidden=true);shopOff();$('#ck-mode').hidden=false;}
 function shopOff(){$('#ck-shop').hidden=true;$('#cake').classList.remove('kit','ord');kitchen=false;}
-function newGuest(){const inQ=queue.map(o=>o.G.id);let pool=GUEST.filter(g=>!inQ.includes(g.id));if(!pool.length)pool=GUEST;return mkOrder(pool[Math.random()*pool.length|0]);}
+/* 상점에서 해금한 디터 스킨도 손님으로 와요 (상점 SKINS.four 와 같은 그림) */
+const DSKIN=[['f1','images/skin-f1.webp'],['f2','images/skin-f2.webp'],['f3','images/skin-f3.webp']];
+function guestPool(){const d=GUEST.find(g=>g.id===13);return GUEST.concat(DSKIN.filter(([k])=>owned('skin-'+k)).map(([k,img])=>Object.assign({},d,{img,sk:k})));}
+function newGuest(){const all=guestPool(),inQ=queue.map(o=>o.G.img);let pool=all.filter(g=>!inQ.includes(g.img));if(!pool.length)pool=all;return mkOrder(pool[Math.random()*pool.length|0]);}
 function enterShop(){mode=2;$('#cake').classList.add('ord');day=ls(DAY_KEY)||1;earn=0;oScores=[];queue=[];dayOver=false;
 $('#ck-oday').textContent=`DAY ${day}`;{const has=day>1||ls(MONEY_KEY)>0,f=$('#ck-ofresh');f.hidden=!has;delete f.dataset.ask;f.textContent='처음부터 하기 (기록 초기화)';$('#ck-ostart').textContent=has?`▶ 이어서 하기 · DAY ${day} · ${won(ls(MONEY_KEY))}`:'▶ 가게 문 열기';}$$('#ck-ointro .ck-ilove').forEach(i=>i.src=FACE.minime||'');['#ck-mode','#ck-judge','#ck-intro'].forEach(x=>$(x).hidden=true);$('#ck-ointro').hidden=false;}
 $$('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=+b.dataset.mode;if(m===3){SFX.pick();PZ.open();return;}if(m===2&&bestGet()<UNLOCK){SFX.buzz();say(`교실에서 ${UNLOCK}점부터. 손님한테 연습작 줄 순 없잖아.`);return;}
