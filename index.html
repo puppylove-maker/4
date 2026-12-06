@@ -936,7 +936,8 @@ const fade=$('#fade');
 const d=new Date();$('#tb-date').textContent=`${String(d.getMonth()+1).padStart(2,'0')}월${String(d.getDate()).padStart(2,'0')}일`;
 let cur='warn'; const TAB={gs:'게임',warn:'비밀번호',title:'타이틀',adv:'대화',menu:'메뉴',cake:'케이크 만들기'};
 const stack=[];
-function go(id,cb,isBack){bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
+let UNLOCKED=false;
+function go(id,cb,isBack){if(!UNLOCKED&&id!=='warn')return;bnOutMsg();closeAll();if(id!==cur)SFX.swoosh();if(!isBack&&cur!==id)stack.push(cur);if(id==='title')stack.length=0;fade.classList.add('on');setTimeout(()=>{$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));bgmSwitch(id==='cake'?CAKE_VID:VID);cur=id;$('#back').hidden=(id==='lock'||id==='warn'||id==='title');$('#tb-tab').textContent=TAB[id];cb&&cb();fade.classList.remove('on');},420);}
 const toTitle=()=>go('title',()=>setSel($('.t-menu'),0));
 function goBack(){const open=$$('.modal').find(m=>!m.hidden);if(open){open.hidden=true;return;}
 if(cur==='cake'&&window.PZ&&PZ.isOpen()){if(!$('#pz-rv').hidden){$('#pz-rv').hidden=true;return;}PZ.close();PZ.back();return;}
@@ -1089,14 +1090,14 @@ setInterval(()=>{const s=(Date.now()-t0)/1000|0;pt.textContent=[s/3600|0,(s/60|0
 /* 비밀번호 (화면용 잠금) */
 const PW=1526760305;
 function pwHash(t){let x=0x811c9dc5;for(const ch of 'lg♥'+t+'♥ang'){x^=ch.charCodeAt(0);x=Math.imul(x,0x01000193)>>>0;}return x;}
-function pwOk(){const inp=$('#lock-in');if(!inp)return true;try{if(sessionStorage.getItem('lg-ok')==='1')return true;}catch(e){}
-  if(pwHash(inp.value.trim())===PW){try{sessionStorage.setItem('lg-ok','1');}catch(e){}return true;}
+function pwOk(){const inp=$('#lock-in');if(!inp)return false;
+  if(pwHash(inp.value.trim())===PW){UNLOCKED=true;inp.value='';$('#lock-err').textContent='';return true;}
   SFX.remove();$('#lock-err').textContent='비밀번호가 달라요';inp.value='';inp.focus();return false;}
-try{if(sessionStorage.getItem('lg-ok')==='1'&&$('#pw-row'))$('#pw-row').hidden=true;}catch(e){}
+try{sessionStorage.removeItem('lg-ok');}catch(e){}
 if($('#lock-in'))$('#lock-in').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#warn [data-act=agree]').click();}});
 $('#warn nav').addEventListener('click',e=>{const b=e.target.closest('.cmd');if(!b)return;
 if(b.dataset.act==='agree'){if(!pwOk())return;bgmStart();toTitle();}
-if(b.dataset.act==='leave'){history.length>1?history.back():toTitle();}});
+if(b.dataset.act==='leave'){if(history.length>1)history.back();}});
 $$('.tl-cat').forEach(t=>t.addEventListener('click',()=>{
 $$('.tl-cat').forEach(x=>x.classList.toggle('sel',x===t));
 $$('.tl-pan').forEach(p=>p.classList.toggle('on',p.dataset.k===t.dataset.k));}));
